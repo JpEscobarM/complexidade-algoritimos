@@ -9,54 +9,32 @@ typedef struct
 
 } State;
 
-void initBoard(State *currentState)
+int initBoard(State *currentState)
 {
+    FILE *file = fopen("input.txt", "r");
+
+    if (file == NULL)
+    {
+        printf("Erro ao abrir input.txt\n");
+        return 0;
+    }
+
     for (int i = 0; i < TAM; i++)
     {
         for (int j = 0; j < TAM; j++)
         {
-            currentState->board[i][j] = 0;
+            if (fscanf(file, "%d", &currentState->board[i][j]) != 1)
+            {
+                printf("Erro ao ler o tabuleiro.\n");
+                fclose(file);
+                return 0;
+            }
         }
     }
 
-    currentState->board[0][0] = 5;
-    currentState->board[0][1] = 3;
-    currentState->board[0][4] = 7;
+    fclose(file);
 
-    currentState->board[1][0] = 6;
-    currentState->board[1][3] = 1;
-    currentState->board[1][4] = 9;
-    currentState->board[1][5] = 5;
-
-    currentState->board[2][1] = 9;
-    currentState->board[2][2] = 8;
-    currentState->board[2][7] = 6;
-
-    currentState->board[3][0] = 8;
-    currentState->board[3][4] = 6;
-    currentState->board[3][8] = 3;
-
-    currentState->board[4][0] = 4;
-    currentState->board[4][3] = 8;
-    currentState->board[4][5] = 3;
-    currentState->board[4][8] = 1;
-
-    currentState->board[5][0] = 7;
-    currentState->board[5][4] = 2;
-    currentState->board[5][8] = 6;
-
-    currentState->board[6][1] = 6;
-    currentState->board[6][6] = 2;
-    currentState->board[6][7] = 8;
-
-    currentState->board[7][3] = 4;
-    currentState->board[7][4] = 1;
-    currentState->board[7][5] = 9;
-    currentState->board[7][8] = 5;
-
-    currentState->board[8][4] = 8;
-    currentState->board[8][7] = 7;
-    currentState->board[8][8] = 9;
+    return 1;
 }
 
 // Recebe um valor entre 1 e 9 e verifica se ele pode
