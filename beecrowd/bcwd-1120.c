@@ -7,7 +7,7 @@ int valorNegociado(int digito, int valor)
 
     int valorNegociado = 0;
 
-    int capacidadeBuffer =1 ;
+    int capacidadeBuffer =2 ;
     char *buffer = malloc(sizeof(char)*capacidadeBuffer);
     buffer[0] = '\0'; // preenche com caracter vazio
 
@@ -29,6 +29,7 @@ int valorNegociado(int digito, int valor)
         printf("\nValor atualizado %d", valor);
 
          if (num == digito) {
+              count++;
         printf("\nDigitos no buffer %s", buffer); continue;
 
          }  
@@ -46,13 +47,22 @@ int valorNegociado(int digito, int valor)
         buffer[0] = num + '0'; // adiciona na posicao certa o valor em caracter
         printf("\nDigitos no buffer %s", buffer);
         count++;
-        if(count ==10 )break;
+       
     }
 
 
+        printf("\nValor negociado=======");
     for(int i =0; i < strlen(buffer); i++)
     {
         
+        printf("\nvalor negociado %d",valorNegociado);
+        valorNegociado = valorNegociado*10;
+
+        digito = buffer[i]-'0';
+        printf("\nDigito %d",digito);
+        
+        valorNegociado+=digito;
+        printf("\nValor com digito adicionado %d", valorNegociado);
 
     }
 
