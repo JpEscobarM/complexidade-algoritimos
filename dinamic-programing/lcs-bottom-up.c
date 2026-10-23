@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#define s 5
+#define s 254
 // uma abordagem interessante para o LCS e mais eficiente é armazenar os resultados
 // das comparações de ambas as strings (memoization), pode ser feito tanto top-down
 // quanto bottom up
@@ -46,25 +46,25 @@ int lcs_bottom_up(char *x, char *y)
 int main()
 {
 
-    char st1[s] = "lulu", st2[s] = "lala";
+    char st1[s] = "Saturday", st2[s] = "Sunday";
 
-    printf("\nDigite a primeira palavra: ");
+    // printf("\nDigite a primeira palavra: ");
 
-    fgets(st1, sizeof(st1), stdin);
+    // fgets(st1, sizeof(st1), stdin);
 
-    st1[strcspn(st1, "\n")] = '\0';
+    // st1[strcspn(st1, "\n")] = '\0';
 
-    printf("\nDigite a segunda: ");
+    // printf("\nDigite a segunda: ");
 
-    fgets(st2, sizeof(st2), stdin);
+    // fgets(st2, sizeof(st2), stdin);
 
-    st2[strcspn(st2, "\n")] = '\0';
+    // st2[strcspn(st2, "\n")] = '\0';
 
     printf("\n%s %s\n", st1, st2);
 
     int r = lcs_bottom_up(st1, st2);
 
-    printf("\n%d", r);
+    printf("\nResultado: %d\n", r);
 
     return 0;
 }

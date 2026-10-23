@@ -1,68 +1,45 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
-int valorNegociado(int digito, char *valor)
+void valorNegociado(int digito, char *valor)
 {
-
-    int valorNegociado = 0;
-
-    int capacidadeBuffer = 2;
-    char *buffer = malloc(sizeof(char) * capacidadeBuffer);
-    buffer[0] = '\0'; // preenche com caracter vazio
-
+    char resultado[101];
     char digitoChar = digito + '0';
+    int tamanho = 0;
 
-    int count = 0;
-    while (strlen(valor) != 0) // enquanto tiver um valor pra dividir
+    for (int i = 0; valor[i] != '\0'; i++)
     {
-
-        char num = valor[strlen(valor) - 1]; // pega o ultimo digito
-
-        valor[strlen(valor) - 1] = '\0'; // atualiza o valor
-
-        if (num == digitoChar)
-        {
-            count++;
+        if (valor[i] == digitoChar)
             continue;
-        }
 
-        buffer = realloc(buffer, capacidadeBuffer + 1); // aloca um novo espaco pro digito
-        capacidadeBuffer++;
+        /* Ignora zeros enquanto o resultado ainda está vazio. */
+        if (tamanho == 0 && valor[i] == '0')
+            continue;
 
-        for (int i = strlen(buffer); i > 0; i--) // percorre de tras pra frente colocando os numeros nas posicoes corretas
-        {
-            buffer[i] = buffer[i - 1];
-        }
-
-        buffer[0] = num; // adiciona na posicao certa o valor em caracter
-        count++;
+        resultado[tamanho] = valor[i];
+        tamanho++;
     }
 
-    for (int i = 0; i < strlen(buffer); i++)
-    {
+    resultado[tamanho] = '\0';
 
-        valorNegociado = valorNegociado * 10;
-
-        printf("\nDigito %d", digito);
-
-        valorNegociado += digito;
-    }
-
-    return valorNegociado;
+    if (tamanho == 0)
+        printf("0\n");
+    else
+        printf("%s\n", resultado);
 }
 
-int main()
+int main(void)
 {
-
     int digito;
-    char valor[256];
+    char valor[101];
 
-    printf("\nDigite o digito com problema seguido do valor negociado - ");
+    while (scanf("%d %100s", &digito, valor) == 2)
+    {
+        if (digito == 0 && strcmp(valor, "0") == 0)
+            break;
 
-    scanf("%d %s", &digito, valor);
-
-    printf("\nValor final %d\n", valorNegociado(digito, valor));
+        valorNegociado(digito, valor);
+    }
 
     return 0;
 }
