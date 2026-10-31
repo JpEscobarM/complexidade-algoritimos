@@ -25,10 +25,11 @@ double auxMinDistance(Ponto *pontos, int inicio, int fim, double xMeio, double d
     /* 1. Intercala as duas metades, que já estão ordenadas por y. */
     Ponto ordenados[quantidade];
 
-    int esquerda = inicio;
-    int direita = meio + 1;
+    int esquerda = inicio; //onde cada ponto do merge começa
+    int direita = meio + 1;//onde cada ponto do merge começa
     int k = 0;
 
+    //dado que, os dois subarrays (Pl e Pr) foram ordenados por p.y em minDistance, faz o merge para manter a ordem no subconjunto Y'
     while (esquerda <= meio && direita <= fim)
     {
         if (pontos[esquerda].y <= pontos[direita].y)
@@ -45,28 +46,31 @@ double auxMinDistance(Ponto *pontos, int inicio, int fim, double xMeio, double d
         k++;
     }
 
+    //se esquerda faltou terminar entao continua até chegar no maximo (<= meio)
     while (esquerda <= meio)
     {
         ordenados[k++] = pontos[esquerda++];
     }
 
+    //se a direita faltou terminar entao avança o indice da dreita até o fim (<= fiim)
     while (direita <= fim)
     {
         ordenados[k++] = pontos[direita++];
     }
 
+    //coloca os pontos depos do merge no vetor principal P.
     for (int i = 0; i < quantidade; i++)
     {
         pontos[inicio + i] = ordenados[i];
     }
 
-    /* 2. Seleciona a faixa próxima da divisão.
-       Os pontos selecionados continuam ordenados por y. */
+    /* 2. Seleciona a faixa próxima da divisão. Os pontos selecionados continuam ordenados por y. */
     Ponto faixa[quantidade];
     int totalFaixa = 0;
 
     for (int i = inicio; i <= fim; i++)
     {
+        //calcula a distancia de cada ponto p.x em relacao ao meio da subdiviisao, e compara com a distancia
         if (fabs(pontos[i].x - xMeio) < d)
         {
             faixa[totalFaixa] = pontos[i];
@@ -175,17 +179,13 @@ int main()
     sizePosicoes = 0;
     indexPosicoes = 0;
     int casosTeste = 0;
-
-    // TESTE DISTANCIA
-    //  double distancia = DISTANCIA(0.0, 0.0, 3.0, 4.0);
-    //  printf("%.4f\n", distancia); /* 5.0000 */
+   double d;
+    
 
     while (1)
     {
 
         scanf("%d", &casosTeste);
-
-        printf("\nCASOS DE TESTE A SEGUIR: %d\n", casosTeste);
 
         if (casosTeste != 0) // ALOCA ESPAÇO PARA AS ITERACOES
         {
@@ -202,32 +202,27 @@ int main()
             Ponto p;
             scanf("%lf %lf", &p.x, &p.y);
 
-            // if (p.x == 0 && p.y == 0)
-            // {
-            //     printf("\nPONTO INVALIDO\n");
-            //     continue;
-            // }
-
-            printf("\n(%lf,%lf)\n", p.x, p.y);
-
             posicoes[i] = p;
             indexPosicoes++;
         }
 
-        // ordenação necessária para manter a integridade geometrica dos pontos e dividir
-        // corretamente entre esquerda e direita, afinal, os pontos que ficam armazenados em
-        // posicoes nao seguem a seguinte regra:
-        // Para todo índice i, de 1 até n − 1, a coordenada x do ponto atual
-        // deve ser maior ou igual à coordenada x do ponto anterior.
-        // logo, torna-se necessaria a ordenação
-
-        // qsort utilizado para fins de facilidade de implementacao
-
-        printPosicoes(posicoes, indexPosicoes);
-        printf("\n");
+       
+    
         qsort(posicoes, indexPosicoes, sizeof(Ponto), compararPorX);
-        printPosicoes(posicoes, indexPosicoes);
+        
+        d =   minDistance(posicoes,0,indexPosicoes-1);
+        
+        if(d < 10000){
+            printf("%.4lf\n",d);
+        }
+        else{
+            printf("INFINITY\n");
+        }
+
+      
     }
+
+    free(posicoes);
 
     return 0;
 }
