@@ -56,15 +56,14 @@ int main(void)
             else
             {
                 /* Opção 1: não levar o item i. */
-                int semItem = memo[i - 1][j];
+                int valorSemItem = memo[i - 1][j]; //mantem o peso anterior
 
                 /* Opção 2: levar o item i e aproveitar a capacidade restante
                    com os itens anteriores. */
-                int comItem =
-                    value[i] + memo[i - 1][j - weight[i]];
+                int valorComItem =  value[i] + memo[i - 1][j - weight[i]];
 
                 /* Guarda o maior valor entre as duas opções. */
-                memo[i][j] = max(semItem, comItem);
+                memo[i][j] = max(valorSemItem, valorComItem);
             }
         }
     }
